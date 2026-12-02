@@ -1,0 +1,21 @@
+# Dependências e builds (recriados com npm install / mvnw)
+node_modules/
+target/
+.expo/
+dist/
+dist-verificacao/
+dist-verificacao-ios/
+web-build/
+
+# Logs e configurações locais
+*.log
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Pastas locais deste computador (não fazem parte do projeto)
+_transfer/
+entrega/

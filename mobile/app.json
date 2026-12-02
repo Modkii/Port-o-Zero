@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "PortãoZero",
+    "slug": "portaozero",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F3FA",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#5B2EE6"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "A câmera é usada pelo fiscal para ler o QR Code do bilhete no portão de embarque."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#5B2EE6"
+      },
+      "permissions": ["CAMERA"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "PortãoZero",
+      "shortName": "PortãoZero",
+      "themeColor": "#5B2EE6",
+      "backgroundColor": "#F5F3FA",
+      "lang": "pt-BR"
+    },
+    "plugins": [
+      "expo-font",
+      ["expo-camera", { "cameraPermission": "A câmera é usada pelo fiscal para ler o QR Code do bilhete no portão de embarque.", "recordAudioAndroid": false }]
+    ]
+  }
+}

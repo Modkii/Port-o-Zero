@@ -1,0 +1,142 @@
+
+=== Bateria extrema PortaoZero em http://localhost:8080 ===
+
+PASSOU  Reset da demo
+PASSOU  Rota inexistente -> 404 em JSON
+PASSOU  Metodo errado (GET em rota POST) -> 405
+PASSOU  Content-Type text/plain -> 415
+PASSOU  JSON malformado -> 400
+PASSOU  Corpo vazio -> 400
+PASSOU  CORS preflight libera origem externa
+PASSOU  Swagger disponivel
+PASSOU  Cadastro valido -> 201 e e-mail normalizado
+PASSOU  Resposta do cadastro nao expoe senha/hash
+PASSOU  Login com e-mail em maiusculas e espacos
+PASSOU  E-mail repetido (outra caixa) -> 409
+PASSOU  Nome com 1 letra -> 400
+PASSOU  Nome com 101 letras -> 400
+PASSOU  Nome so com espacos -> 400
+PASSOU  E-mail invalido -> 400
+PASSOU  E-mail com 200 caracteres -> 400
+PASSOU  Senha com 5 caracteres -> 400
+PASSOU  Senha com 61 caracteres -> 400
+PASSOU  Campos faltando -> 400
+PASSOU  Tentativa de injecao SQL no e-mail nao quebra (400/201, nunca 500)
+PASSOU  Injecao SQL no login -> 401
+PASSOU  Nome com <script> e guardado como texto
+PASSOU  Senha errada -> 401
+PASSOU  E-mail inexistente -> 401 (mesma mensagem)
+PASSOU  Login com campos vazios -> 400
+PASSOU  Dados do passageiro 1
+PASSOU  Passageiro inexistente -> 404
+PASSOU  Conta demo Ana entra com 123456
+PASSOU  Lista de partidas
+PASSOU  Partidas ordenadas por horario
+PASSOU  Assentos livres coerentes (0..capacidade)
+PASSOU  Poltronas de partida inexistente -> 404
+PASSOU  Poltronas com id nao numerico -> 400
+PASSOU  Mapa do Rio mostra poltrona 23 ocupada
+PASSOU  Livres da lista = capacidade - ocupadas do mapa
+PASSOU  Reservar poltrona livre -> 201
+PASSOU  Mesma viagem de novo (outra poltrona) -> 409
+PASSOU  Poltrona ja vendida -> 409
+PASSOU  Poltrona 0 -> 400
+PASSOU  Poltrona -1 -> 400
+PASSOU  Poltrona 45 (acima da capacidade) -> 422
+PASSOU  Poltrona 61 -> 400
+PASSOU  Poltrona texto -> 400
+PASSOU  Poltrona decimal 2.5 -> 400 (nao arredonda)
+PASSOU  Passageiro inexistente -> 404
+PASSOU  Partida inexistente -> 404
+PASSOU  Sem partidaId -> 400
+PASSOU  Criar 15 contas em paralelo sem erro
+PASSOU  IDs das contas paralelas sao unicos
+PASSOU  Disputa pela mesma poltrona: exatamente 1 vence, resto 409
+PASSOU  Poltrona 40 aparece uma unica vez no mapa
+PASSOU  Reservas paralelas em poltronas diferentes: codigos unicos
+PASSOU  Check-in de bilhete inexistente -> 404
+PASSOU  Check-in aceita codigo em minusculas
+PASSOU  Check-in repetido e idempotente
+PASSOU  Check-in repetido nao aumenta a fila
+PASSOU  Check-in repetido gera 1 aviso so
+PASSOU  5 check-ins simultaneos geram 1 aviso so
+PASSOU  Eventos com desde nao numerico -> 400
+PASSOU  Eventos com desde negativo -> 200
+PASSOU  Eventos com desde enorme -> lista vazia
+PASSOU  Mala de exatamente 30 kg / 1 m / 300 dm3 -> aprovada
+PASSOU  Mais 0,1 kg passa da franquia -> recusada
+PASSOU  Porta-embrulhos 5 kg -> aprovado sem etiqueta
+PASSOU  Porta-embrulhos acima de 5 kg no total -> recusado
+PASSOU  Volume com 101 cm -> recusado
+PASSOU  Volume total acima de 300 dm3 -> recusado
+PASSOU  Peso zero -> 400
+PASSOU  Peso negativo -> 400
+PASSOU  Tipo invalido -> 400
+PASSOU  Medida 0 -> 400
+PASSOU  Bagagem em bilhete inexistente -> 404
+PASSOU  10 malas simultaneas nao estouram os 30 kg
+PASSOU  Validacao sem QR e sem codigo -> 422
+PASSOU  Embarque fechado -> NEGADO
+PASSOU  QR adulterado -> NEGADO QR_INVALIDO
+PASSOU  QR de outro bilhete com assinatura trocada -> QR_INVALIDO
+PASSOU  QR gigante (20 mil caracteres) -> NEGADO sem erro
+PASSOU  QR so com ponto -> NEGADO
+PASSOU  Abrir embarque do Rio
+PASSOU  Abrir embarque de novo -> 422
+PASSOU  Onibus errado -> NEGADO
+PASSOU  6 leituras simultaneas do mesmo QR: so 1 LIBERADO
+PASSOU  Leitura posterior -> JA_EMBARCADO
+PASSOU  Codigo manual em minusculas funciona
+PASSOU  Bagagem depois do embarque -> 422
+PASSOU  Check-in depois do embarque -> 422
+PASSOU  Cancelar viagem embarcada -> 422
+PASSOU  Cancelar inexistente -> 404
+PASSOU  Check-in do Bruno
+PASSOU  Cancelar viagem com check-in e bagagem -> 204
+PASSOU  Cancelar tira o passageiro da fila
+PASSOU  Avisos do bilhete cancelado -> 404
+PASSOU  Cancelar duas vezes -> 404
+PASSOU  Poltrona liberada pode ser reservada por outra pessoa
+PASSOU  Abrir embarque de Curitiba
+PASSOU  QR (print) do bilhete cancelado NAO vale para o novo dono da poltrona
+PASSOU  QR do novo bilhete funciona
+PASSOU  Plataforma 0 -> 400
+PASSOU  Plataforma 21 -> 400
+PASSOU  Plataforma igual a atual -> 422
+PASSOU  Plataforma em partida inexistente -> 404
+PASSOU  Trocar plataforma avisa passageiros
+PASSOU  Fila negativa -> 400
+PASSOU  Fila 501 -> 400
+PASSOU  Fila em portao inexistente -> 404
+PASSOU  Fila valida -> 200
+PASSOU  Resumo do painel
+PASSOU  KPI coerente (embarcados <= check-ins <= bilhetes)
+PASSOU  KPI minutos = embarcados x 19 s
+PASSOU  "/" redireciona para o painel
+PASSOU  Pagina /painel/ abre
+PASSOU  JS do painel nao usa innerHTML (anti-XSS)
+PASSOU  Cadastrar partida -> 201
+PASSOU  Partida nova aparece na lista do app, em ordem de horario
+PASSOU  Reserva na partida nova usa a sigla do destino
+PASSOU  Poltrona acima da capacidade da partida nova -> 422
+PASSOU  Partida com horario 24:00 -> 400
+PASSOU  Partida com horario "9h" -> 400
+PASSOU  Partida com plataforma 21 -> 400
+PASSOU  Partida com capacidade 9 -> 400
+PASSOU  Partida com capacidade 61 -> 400
+PASSOU  Partida com preco negativo -> 400
+PASSOU  Partida com preco texto -> 400
+PASSOU  Partida com destino em branco -> 400
+PASSOU  Partida com destino com 81 letras -> 400
+PASSOU  Partida com sem viacao -> 400
+PASSOU  Partida com horario que ja passou -> 422
+PASSOU  Destino com HTML e guardado como texto (o painel escapa)
+PASSOU  10 partidas cadastradas em paralelo: todas 201 e IDs unicos
+PASSOU  Abrir embarque da partida nova
+PASSOU  Abrir embarque de novo -> 422
+PASSOU  Reset apaga as partidas cadastradas
+PASSOU  Depois do reset voltam as 6 partidas da demo
+PASSOU  100 requisicoes simultaneas sem erro (59 ms)
+PASSOU  Reset final
+
+=== Resultado: 137/137 passaram ===

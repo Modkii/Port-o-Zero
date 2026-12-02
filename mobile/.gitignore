@@ -1,0 +1,7 @@
+node_modules/
+.expo/
+dist/
+dist-verificacao/
+web-build/
+.env
+*.log

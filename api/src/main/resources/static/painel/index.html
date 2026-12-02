@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do terminal · PortãoZero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <div class="fundo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span></div>
+
+  <header class="topo vidro">
+    <div class="marca">
+      <span class="logo">0</span>
+      <div>
+        <strong>PortãoZero</strong>
+        <small id="terminal">Painel do terminal</small>
+      </div>
+    </div>
+    <div class="topo-direita">
+      <span id="conexao" class="pilula ok">● ao vivo</span>
+      <span id="relogio" class="relogio">--:--</span>
+      <button id="btn-reset" class="botao fantasma" type="button">Reiniciar demo</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Indicadores do dia">
+      <article class="kpi vidro"><span class="rotulo">Bilhetes hoje</span><strong id="k-bilhetes">–</strong><small>passageiros com viagem marcada</small></article>
+      <article class="kpi vidro"><span class="rotulo">Check-ins pelo app</span><strong id="k-checkins">–</strong><small id="k-checkins-pct">&nbsp;</small></article>
+      <article class="kpi vidro"><span class="rotulo">Embarcados por QR</span><strong id="k-embarcados">–</strong><small>validados no portão</small></article>
+      <article class="kpi vidro destaque"><span class="rotulo">Fila economizada</span><strong id="k-minutos">–</strong><small id="k-projecao">&nbsp;</small></article>
+    </section>
+    <p id="k-obs" class="observacao"></p>
+
+    <div class="colunas">
+      <section class="vidro bloco" aria-labelledby="t-partidas">
+        <div class="bloco-topo">
+          <h2 id="t-partidas">Partidas de hoje</h2>
+          <small id="atualizado">carregando…</small>
+        </div>
+        <div class="tabela-rolagem">
+          <table>
+            <thead>
+              <tr><th>Horário</th><th>Destino</th><th>Plataforma</th><th>Status</th><th>Ocupação</th><th>Check-in · embarque</th><th></th></tr>
+            </thead>
+            <tbody id="partidas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="lateral">
+        <section class="vidro bloco" aria-labelledby="t-filas">
+          <div class="bloco-topo"><h2 id="t-filas">Filas por portão</h2><small>o app indica o portão mais rápido</small></div>
+          <div id="portoes" class="portoes"></div>
+        </section>
+
+        <section class="vidro bloco" aria-labelledby="t-nova">
+          <div class="bloco-topo"><h2 id="t-nova">Nova partida</h2><small>aparece na hora no app</small></div>
+          <form id="form-partida" class="formulario" novalidate>
+            <label>Destino<input name="destino" required maxlength="80" placeholder="Ex.: São José dos Campos"></label>
+            <label>Viação<input name="viacao" required maxlength="80" list="viacoes" placeholder="Ex.: Viação Horizonte"></label>
+            <datalist id="viacoes"></datalist>
+            <div class="linha3">
+              <label>Horário<input name="horario" type="time" required></label>
+              <label>Plataforma<input name="plataforma" type="number" min="1" max="20" required value="10"></label>
+              <label>Lugares<input name="capacidade" type="number" min="10" max="60" required value="44"></label>
+            </div>
+            <label>Preço (R$)<input name="preco" type="number" min="0" max="2000" step="0.01" required value="89.90"></label>
+            <button class="botao primario" type="submit">Cadastrar partida</button>
+            <p id="erro-form" class="erro" role="alert"></p>
+          </form>
+        </section>
+
+        <section class="vidro bloco" aria-labelledby="t-atividade">
+          <div class="bloco-topo"><h2 id="t-atividade">Atividade</h2><small>ações deste painel</small></div>
+          <ol id="atividade" class="atividade"><li class="vazio">Nenhuma ação ainda.</li></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="painel.js"></script>
+</body>
+</html>
